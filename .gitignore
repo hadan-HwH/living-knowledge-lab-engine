@@ -12,3 +12,4 @@ engine/fixtures/**/human-turns.yaml
 .pytest_cache/
 __pycache__/
 .venv/
+.preview.html
