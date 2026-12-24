@@ -19,9 +19,3 @@ jobs:
       - name: tests
         working-directory: engine
         run: python -m pytest -q
-      - name: regen (deterministic, no LLM)
-        run: bash scripts/regen.sh sample-app
-      - name: canon is byte-identical after regen
-        run: |
-          git status --porcelain
-          test -z "$(git status --porcelain)"

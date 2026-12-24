@@ -2,7 +2,7 @@
 
 Living Knowledge Lab 엔진의 명령, 처리 단계, 검증 방식을 설명합니다. 프로젝트 소개는 [저장소 README](../README.md)에 있습니다.
 
-저장소에 포함된 예시 데이터는 `sample-app` 하나입니다. 테스트와 주석에 나오는 `acme-docs`와 그 안의 앱, 조항, 결정 이름은 모두 가상의 예시입니다. 주석이 가리키는 `docs/` 문서는 공개하지 않았습니다.
+저장소에는 분석 데이터가 포함되어 있지 않습니다. 설정, 테스트, 주석에 나오는 `acme-docs`, `sample-app`과 그 안의 앱, 조항, 결정 이름은 모두 가상의 예시입니다. 주석이 가리키는 `docs/` 문서는 공개하지 않았습니다.
 
 ## 용어
 
@@ -17,20 +17,20 @@ Living Knowledge Lab 엔진의 명령, 처리 단계, 검증 방식을 설명합
 
 ## 명령
 
-`engine/` 폴더에서 실행합니다. 아래 명령은 LLM API를 사용하지 않습니다.
+`engine/` 폴더에서 실행합니다. `<코퍼스>`에는 [코퍼스 설정](#코퍼스-설정)에 등록한 이름을 입력합니다. 아래 명령은 LLM API를 사용하지 않습니다.
 
 ```bash
 # 저장된 추출 기록으로 전체 결과를 다시 생성하고 검증
-python regen.py sample-app
+python regen.py <코퍼스>
 
 # 개념의 현재 내용과 출처 조회. --why를 추가하면 이력까지 표시
-python structure_app.py how sample-app "게스트 신청 라이프사이클"
+python structure_app.py how <코퍼스> "<개념 이름>"
 
 # 변경할 때 영향을 받는 항목 조회
-python structure_app.py impact sample-app "sample#sc-order-request-lifecycle"
+python structure_app.py impact <코퍼스> "<식별자>"
 
 # 최근 변경된 내용 조회
-python structure_app.py recent sample-app sample
+python structure_app.py recent <코퍼스> <앱>
 ```
 
 `how`에는 개념 이름의 일부만 입력해도 됩니다. 여러 개념이 해당하면 찾지 못하므로 이름을 더 자세히 입력합니다. `impact`에는 `how`의 결과에 표시되는 개념, 조항, 코드의 식별자를 입력합니다. 해당하는 항목이 없으면 빈 화면 대신 없다는 안내를 표시합니다.
@@ -82,7 +82,7 @@ LLM은 세 번째 단계에만 사용하며 작업마다 필요한 자료만 입
 
 조건이 맞지 않아 실행하지 못한 검증은 통과로 처리하지 않고 사유를 남깁니다. 검사할 데이터가 없는 테스트도 통과가 아니라 건너뜀으로 표시합니다.
 
-공개 저장소에는 `acme-docs` 데이터와 예시 데이터의 원본 문서가 없습니다. 그래서 테스트 11개를 건너뛰고, 재생성할 때 '침식 감시 미실행' 안내를 표시합니다. 나머지 테스트는 합성 데이터와 예시 데이터로 실행합니다.
+공개 저장소에는 분석 데이터가 없으므로 데이터를 검사하는 테스트 18개를 건너뜁니다. 나머지 테스트 1,044개는 합성 데이터로 실행합니다.
 
 ## 값 불일치 점검
 
@@ -116,11 +116,11 @@ LLM은 세 번째 단계에만 사용하며 작업마다 필요한 자료만 입
 | `parsers.py` | 문서와 코드에서 결정과 개념 읽기 |
 | `map_events.py`, `extract.py` | 결정 문서를 사건 목록 초안으로 변환 |
 
-`test_reducer.py`는 사람이 작성한 정답 두 벌(`fixtures/sample-app/bench/`)과 계산 결과를 비교합니다.
+`test_reducer.py`는 합성한 사건 목록으로 결정 계산을 확인합니다. 코퍼스의 `bench/` 폴더에 사람이 작성한 정답이 있으면 계산 결과를 그 정답과도 비교합니다.
 
 ```bash
-python test_reducer.py     # 결정 계산 결과만 확인
-python -m pytest -q        # 전체 테스트
+python -m pytest -q test_reducer.py     # 결정 계산만 확인
+python -m pytest -q                     # 전체 테스트
 ```
 
 ## 코퍼스 설정
