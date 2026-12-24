@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/hadan-HwH/living-knowledge-lab-engine/actions/workflows/verify.yml"><img src="https://github.com/hadan-HwH/living-knowledge-lab-engine/actions/workflows/verify.yml/badge.svg" alt="자동 검증 상태"></a>
-  <a href="https://github.com/hadan-HwH/product-planning-ir"><img src="https://img.shields.io/badge/%EC%9D%B4%EC%A0%84%20%EC%97%B0%EA%B5%AC-PPIR-0F766E?style=flat-square" alt="이전 연구: PPIR"></a>
+  <a href="https://github.com/hadan-HwH/product-planning-ir"><img src="https://img.shields.io/badge/%EC%9D%B4%EC%A0%84%20%EC%8B%A4%ED%97%98-PPIR-0F766E?style=flat-square" alt="이전 실험: PPIR"></a>
 </p>
 
 ## 프로젝트 소개
@@ -22,7 +22,7 @@
 
 Living Knowledge Lab(LKL)은 Markdown 문서와 Python, TypeScript 코드를 분석해 관련 정보를 개념 단위로 연결합니다. 문서를 새로 작성하는 대신, 이미 작성한 문서와 코드에서 필요한 맥락을 찾을 수 있게 하는 것이 목표입니다.
 
-이전 연구인 [PPIR](https://github.com/hadan-HwH/product-planning-ir)에서는 사람이 지식 구조를 직접 작성하고 유지해야 하는 부담이 컸습니다. LKL은 기존 자료에서 구조를 추출하도록 접근 방식을 바꿨습니다.
+이전 실험인 [PPIR](https://github.com/hadan-HwH/product-planning-ir)에서는 사람이 지식 구조를 직접 작성하고 유지해야 하는 부담이 컸습니다. LKL은 기존 자료에서 구조를 추출하도록 접근 방식을 바꿨습니다.
 
 ## 주요 기능
 
@@ -31,17 +31,17 @@ Living Knowledge Lab(LKL)은 Markdown 문서와 Python, TypeScript 코드를 분
 | 개념 중심 구조화 | 여러 문서와 코드에 흩어진 정보를 같은 개념 아래 연결합니다. |
 | 출처 추적 | 정리한 내용을 원본 문서의 위치나 코드 심볼과 연결합니다. |
 | 변경 이력 관리 | 현재 유효한 내용과 과거 기록을 구분해 결정의 변화를 확인합니다. |
-| 영향 범위 탐색 | 특정 코드나 개념의 변경과 연결된 항목을 조회합니다. |
+| 영향 범위 탐색 | 문서, 코드, 개념을 변경할 때 함께 확인할 항목을 조회합니다. |
 | 일관성 점검 | 관련 자료 사이의 값 불일치 후보를 제시해 검토를 돕습니다. |
 
 ## 사용 예시
 
-'주문 취소 가능 시간'이 정책 문서, 회의록, 코드, 안내 문구에 각각 기록된 상황을 가정한 예시입니다. LKL은 네 자료를 하나의 개념으로 연결하고 현재 내용, 출처, 변경 이력, 값이 다른 자료를 함께 표시합니다.
+'주문 취소 가능 시간'이 정책 문서, 회의록, 코드, 화면 문서에 각각 기록된 상황을 가정한 예시입니다. LKL은 네 자료를 하나의 개념으로 연결하고 현재 내용, 출처, 변경 이력, 값이 다른 자료를 함께 표시합니다.
 
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/overview-dark.svg">
-  <img src="assets/overview-light.svg" width="100%" alt="정책 문서, 회의록, 코드, 안내 문구에 흩어진 주문 취소 가능 시간을 하나의 개념으로 연결하고 현재 내용, 출처, 변경 이력, 불일치 후보를 표시한 예시">
+  <img src="assets/overview-light.svg" width="100%" alt="정책 문서, 회의록, 코드, 화면 문서에 흩어진 주문 취소 가능 시간을 하나의 개념으로 연결하고 현재 내용, 출처, 변경 이력, 불일치 후보를 표시한 예시">
 </picture>
 </p>
 
@@ -51,7 +51,7 @@ Living Knowledge Lab(LKL)은 Markdown 문서와 Python, TypeScript 코드를 분
 |---|---|
 | `how` | 개념의 현재 내용과 출처 |
 | `recent` | 최근 변경되어 과거 기록으로 분류된 내용 |
-| `impact` | 특정 문서나 코드를 변경할 때 영향을 받는 항목 |
+| `impact` | 문서, 코드, 개념을 변경할 때 영향을 받는 항목 |
 
 ## 동작 방식
 
@@ -65,7 +65,7 @@ Living Knowledge Lab(LKL)은 Markdown 문서와 Python, TypeScript 코드를 분
 - **LLM의 역할 제한**: 의미를 바탕으로 개념을 추출하고 관계를 판단하는 단계에만 LLM을 사용합니다. 결과를 구성하고 검증하는 단계는 규칙에 따라 처리합니다.
 - **원문 기반 검증**: 추출한 문장이 원문에 실제로 존재하는지 대조하고 확인되지 않은 문장은 제외합니다.
 - **재현 가능한 결과**: 저장된 추출 기록만으로 전체 결과를 다시 생성합니다. 같은 기록에서는 바이트 단위로 같은 결과가 나옵니다.
-- **지식 구조 검증**: 출처, 참조, 이력 보존, 재현성에 관한 16개 규칙을 정의하고 검사합니다. 전체 규칙은 [INVARIANTS.md](engine/INVARIANTS.md)에 있습니다.
+- **지식 구조 검증**: 출처, 참조, 이력 보존, 재현성에 관한 16개 규칙을 검사합니다. 전체 규칙은 [INVARIANTS.md](engine/INVARIANTS.md)에 있습니다.
 
 ## 저장소 구성
 
@@ -75,8 +75,8 @@ living-knowledge-lab-engine/
 │   ├── structure_app.py        # 명령 진입점
 │   ├── ingest.py, parsers.py   # 문서와 코드 수집
 │   ├── subconcept.py           # 원문 대조
-│   ├── canon_store.py          # 개념 구성과 저장
-│   ├── queries.py, brief.py    # 조회와 요약
+│   ├── depth_promote.py        # 개념 통합
+│   ├── ask.py, brief.py        # 조회와 요약
 │   ├── crosscheck.py           # 값 불일치 후보 탐색
 │   ├── provenance_gate.py      # 문서 출처 검사
 │   ├── viewer.py               # HTML 뷰어 생성
@@ -95,7 +95,7 @@ living-knowledge-lab-engine/
 | 재생성 | 저장된 추출 기록으로 전체 결과를 다시 생성 |
 | 재현성 | 재생성한 결과가 저장된 결과와 바이트 단위로 일치하는지 확인 |
 
-예시 데이터에서는 문서와 코드의 1,482개 구간을 297개 개념과 242개 관계로 정리했습니다.
+예시 데이터는 개인 프로젝트의 기획 문서와 앱 코드입니다. 문서와 코드의 1,482개 구간을 297개 개념과 242개 관계로 정리했습니다.
 
 ## 실행 방법
 
@@ -115,10 +115,11 @@ python -m pytest -q
 ## 한계와 후속 적용
 
 - 저장된 추출 기록 이후의 처리는 재현할 수 있지만, LLM의 추출 결과는 실행할 때마다 달라질 수 있습니다.
-- 표에 포함된 값의 차이를 중심으로 확인합니다. 문장 사이의 의미적 모순은 탐지하지 못합니다.
+- LLM을 호출하는 코드는 포함하지 않았습니다. 다른 문서에 적용하려면 추출 단계를 직접 구성해야 합니다.
+- 표에 적힌 값의 차이만 확인합니다. 문장으로 적힌 값의 차이나 의미적 모순은 탐지하지 못합니다.
 - 불일치 후보 가운데 어느 값이 올바른지는 사람이 판단해야 합니다.
 
-두 실험의 결과를 바탕으로, 이후 팀의 기획 문서는 사람이 직접 작성하고 관리하기 쉬운 구조로 정리했습니다. 제품별로 Spec, Rules, Screens 문서를 나누고 같은 내용은 한 문서에만 작성해 링크로 연결합니다. 결정에는 번호를 부여하고 PR 병합으로 승인 기록을 남깁니다.
+두 실험에서 확인한 한계를 반영해, 이후 팀의 기획 문서는 사람이 직접 작성하고 관리하기 쉬운 구조로 정리했습니다. 제품별로 Spec, Rules, Screens 문서를 나누고 같은 내용은 한 문서에만 작성해 링크로 연결합니다. 결정에는 번호를 부여하고 PR 병합으로 승인 기록을 남깁니다.
 
 ## 기술 스택과 문서
 

@@ -1,30 +1,28 @@
-# fixtures/ — 코퍼스별 데이터 구조 (2026-08-01 정리)
+# 데이터 폴더 구조
 
-각 코퍼스(`acme-docs`·`sample-app`·`lab-self`)는 성격별로 분리한다.
-**"완성된 구조화 지식"과 "실험·검증 스캐폴딩"을 섞지 않는다** — L1을 깔끔하게 계속 추가하려는 목적.
+코퍼스마다 폴더 하나를 사용합니다. 공개 저장소에는 예시 데이터인 `sample-app`만 있습니다.
 
 ```
-<corpus>/
-  l1-snapshots/   ★ 완성된 구조화 지식 (이게 L1의 산물)
-                    <sha>/ = concepts·terms·relations·bodies·decisions-from-git·
-                    concept-graph·evolution — 기계 생성·SHA 고정·재생성 가능
-  gold/           벤치마크 gold 케이스 (손 저작 정답, events.yaml + expected.yaml)
-  auto/           자동 추출 후보 (events.auto.yaml — "gold 아님", adjudication 대기)
-  probes/         Tier B 탐침 실험 (lab-self)
-  why/            사람 steering "왜" 층 (lab-self — 완성 구조화의 일부)
+sample-app/
+├── canon/      # 통합 결과, 점검 결과, HTML 뷰어, 원문 스냅샷(tier-a/)
+├── work/       # 앱별 추출 기록과 중간 산출물
+├── ledger/     # 이전 회차의 결과, 결정 기록, 사람이 판정한 내용
+└── bench/      # 사람이 작성한 결정 계산의 정답
 ```
 
-## 성격 구분
+## 보존 기준
 
-| 폴더 | 지위 | 신뢰도 |
+다시 만들 수 있는 데이터와 그렇지 않은 데이터를 폴더로 구분합니다.
+
+| 폴더 | 성격 | 삭제했을 때 |
 |---|---|---|
-| `l1-snapshots/` | **완성 구조화** — 우리가 만든 지식 산물 | 결정론·왕복 게이트 |
-| `gold/` | 벤치마크 정답 — 손 검증 | 사람 저작 |
-| `auto/` | 자동 추출 후보 | proposal (미검증) |
-| `probes/` | 방법 실험 | 회차별 |
+| `canon/` | 통합 결과 | `work/`의 추출 기록으로 다시 생성할 수 있습니다. |
+| `work/` | 추출 기록 | 다시 추출할 수 있지만 LLM 비용이 발생하고 결과가 달라질 수 있습니다. |
+| `ledger/` | 이력과 판정 | 복구할 수 없습니다. |
+| `bench/` | 정답 데이터 | 복구할 수 없습니다. |
 
-## 코드 참조 (경로 이동 시 갱신 대상)
+## 관리 규칙
 
-- `registry.yaml` gold_events → `<corpus>/bench/<case>/events.yaml` (현행성 블록용 이벤트 원장 선언)
-- `corpus.py` corpus_of → fixtures 첫 조각(깊이 무관)
-- `corpus.py` `ledger_dir`·`canon_dir`·`work_dir`·`bench_dir` — 경로를 아는 곳은 여기 한 곳
+- `ledger/`의 내용은 자동으로 덮어쓰지 않습니다. 원본 문서에서 다시 만들 수 있는 `ledger/decisions/`만 예외입니다.
+- 앱을 통합 결과에서 제외할 때는 통합 결과와 추출 기록을 함께 옮깁니다. 추출 기록이 남아 있으면 제외한 내용이 다음 재생성에서 되살아납니다.
+- 폴더 경로는 [`corpus.py`](../corpus.py)에서만 정의합니다.
